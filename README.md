@@ -21,14 +21,10 @@
 ## Install
 
 ```lua
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOU/HASH/main/HASH.lua"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/hash-scripts/HashUI/refs/heads/main/HASH.lua"))()
 ```
 
-Replace `YOU` with your GitHub username.
-
 ## Logo setup
-
-Roblox can't load a local PNG. Upload `assets/hash-logo.png` to Roblox Creator Hub, copy the asset id, then pass it in:
 
 ```lua
 local Window = Library:CreateWindow({ Title = "HASH", Logo = "rbxassetid://YOUR_ASSET_ID" })
@@ -50,7 +46,7 @@ Group:AddSlider({ Text = "Amount", Flag = "Amount", Min = 0, Max = 100, Default 
 Window:BuildSettingsTab("Settings")
 ```
 
-More in [`examples/basic.lua`](examples/basic.lua).
+More in [`basic.lua`](basic.lua).
 
 ## API
 
