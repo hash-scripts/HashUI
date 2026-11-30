@@ -118,8 +118,8 @@ HASH/
 ├─ HASH.lua
 ├─ README.md
 ├─ LICENSE
-├─ assets/hash-logo.png
-└─ examples/basic.lua
+├─ hash-logo.png
+└─ basic.lua
 ```
 
 ## License
