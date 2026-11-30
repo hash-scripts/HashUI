@@ -5,8 +5,8 @@
 
     Quick start (see README.md for the full documentation):
 
-        local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOU/HASH/main/HASH.lua"))()
-        local Window  = Library:CreateWindow({ Title = "HASH", Logo = "rbxassetid://FILL" })
+        local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/hash-scripts/HashUI/refs/heads/main/HASH.lua"))()
+        local Window  = Library:CreateWindow({ Title = "HASH", Logo = "rbxassetid://97458411821528" })
         local Tab     = Window:CreateTab("General")
         local Group   = Tab:CreateGroup("Main", "Left")
         Group:AddToggle({ Text = "Enabled", Flag = "Enabled", Callback = function(v) print(v) end })
@@ -22,7 +22,7 @@ local LocalPlayer = Players.LocalPlayer
 
 local Library = {
     Version      = "1.0.0",
-    Logo         = nil,    -- default logo, e.g. "rbxassetid://FILL" (upload assets/hash-logo.png first)
+    Logo         = nil,    -- default logo, e.g. "rbxassetid://97458411821528"
     Flags        = {},     -- Library.Flags["MyFlag"] = current value of that element
     Elements     = {},     -- Library.Elements["MyFlag"] = the element object
     Windows      = {},
