@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hash-logo.png" width="140" alt="HASH logo">
+  <img src="hash-logo.png" width="140" alt="HASH logo">
 </p>
 
 <h1 align="center">HASH</h1>
