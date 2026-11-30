@@ -1,9 +1,9 @@
 -- HASH basic example
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOU/HASH/main/HASH.lua"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/hash-scripts/HashUI/refs/heads/main/HASH.lua"))()
 
 local Window = Library:CreateWindow({
     Title        = "HASH",
-    Logo         = "rbxassetid://FILL", -- FILL: upload assets/hash-logo.png to Creator Hub, paste the asset id
+    Logo         = "rbxassetid://97458411821528", -- FILL: upload assets/hash-logo.png to Creator Hub, paste the asset id
     ToggleKey    = Enum.KeyCode.RightShift,
     ConfigFolder = "HASH",
 })
