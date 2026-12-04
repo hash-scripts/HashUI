@@ -1,6 +1,6 @@
--- Luau | HASH.lua | Roblox client, executor script context | event-driven; one Heartbeat hook (watermark, 2 Hz text update) only if CreateWatermark is called; one task.spawn for the loader
+-- Luau | HASH.luau | Roblox client, executor script context | event-driven; one Heartbeat hook (watermark, 2 Hz text update) only if CreateWatermark is called; one task.spawn for the loader
 --[[
-    HASH 2.1.0 - dependency-free Roblox UI library. MIT.
+    HASH 2.1.1 - dependency-free Roblox UI library. MIT.
 
     local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/hash-scripts/HashUI/refs/heads/main/HASH.lua"))()
     local Window  = Library:CreateWindow({
@@ -52,7 +52,7 @@ local Theme = {}
 for k, v in pairs(Presets.Violet) do Theme[k] = v end
 
 local Library = {
-    Version      = "2.1.0",
+    Version      = "2.1.1",
     Logo         = nil,
     Flags        = {},
     Elements     = {},
@@ -1152,7 +1152,11 @@ function Library:CreateWindow(cfg)
     win._overlay = overlay
 
     -- sidebar
+    -- ClipsDescendants clips to a rectangle and ignores UICorner, so the sidebar rounds its own corners (radius matches main).
+    -- SquareEdge covers the right-hand rounded corners so the sidebar still meets the content area with straight edges.
     local side = new("Frame", {Size = UDim2.new(0, SIDEBAR_W, 1, 0), BackgroundColor3 = T"Sidebar", BorderSizePixel = 0}, main)
+    round(side, 12)
+    new("Frame", {Name = "SquareEdge", Position = UDim2.new(1, -12, 0, 0), Size = UDim2.new(0, 12, 1, 0), BackgroundColor3 = T"Sidebar", BorderSizePixel = 0, ZIndex = 0}, side)
     local titleBar = new("Frame", {Size = UDim2.new(1, 0, 0, 58), BackgroundTransparency = 1}, side)
     local logoId = cfg.Logo or Library.Logo
     local logoBox = new("Frame", {Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(30, 30), BackgroundColor3 = T"Element", BorderSizePixel = 0}, titleBar)
@@ -1177,6 +1181,9 @@ function Library:CreateWindow(cfg)
     if userH > 0 then
         local premium = cfg.Premium == true or cfg.Status ~= nil
         local card = new("Frame", {AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, userH), BackgroundColor3 = T"Background", BorderSizePixel = 0}, side)
+        round(card, 12)
+        new("Frame", {Name = "SquareTop", Size = UDim2.new(1, 0, 0, 12), BackgroundColor3 = T"Background", BorderSizePixel = 0, ZIndex = 0}, card)
+        new("Frame", {Name = "SquareEdge", Position = UDim2.new(1, -12, 0, 0), Size = UDim2.new(0, 12, 1, 0), BackgroundColor3 = T"Background", BorderSizePixel = 0, ZIndex = 0}, card)
         new("Frame", {Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = T"Outline", BorderSizePixel = 0}, card)
         local av = new("ImageLabel", {Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(36, 36), BackgroundColor3 = T"Element", BorderSizePixel = 0, Image = ""}, card)
         round(av, 18); stroke(av, premium and "Accent" or "Outline", 2)
