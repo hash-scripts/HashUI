@@ -1273,8 +1273,10 @@ function Library:CreateWindow(cfg)
             Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Visible = false, ScrollBarThickness = 3,
             AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ScrollBarImageColor3 = T"Accent",
         }, pages)
-        pad(page, 16, 14, 16, 14)
-        local cols = new("Frame", {Size = UDim2.new(1, -4, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1}, page)
+        -- Luau | HASH.lua (replacement inside win:CreateTab) | Roblox client, executor script context | layout only
+        local inner = new("Frame", {Size = UDim2.new(1, -3, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1}, page)
+        pad(inner, 16, 14, 16, 14)
+        local cols = new("Frame", {Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1}, inner)
         list(cols, 12, true)
         local function column()
             local c = new("Frame", {Size = UDim2.new(0.5, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1}, cols)
