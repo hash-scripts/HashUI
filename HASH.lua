@@ -2,7 +2,7 @@
 --[[
     HASH 2.1.0 - dependency-free Roblox UI library. MIT.
 
-    local Library = loadstring(game:HttpGet("<your raw url>/HASH.lua"))()
+    local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/hash-scripts/HashUI/refs/heads/main/HASH.lua"))()
     local Window  = Library:CreateWindow({
         Title = "HASH", Logo = "rbxassetid://97458411821528", Theme = "Violet",
         Status = "Premium",   -- label only, nothing checks an entitlement
