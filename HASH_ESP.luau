@@ -2,7 +2,7 @@
 --[[
     HASH ESP 1.0.0 - standalone ESP library.
 
-    local ESP = loadstring(readfile("HASH_ESP.luau"))()
+    local ESP = loadstring(readfile("https://raw.githubusercontent.com/hash-scripts/HashUI/refs/heads/main/HASH_ESP.luau"))()
     ESP:Configure({
         MaxDistance = 2000, ColorMode = "Visibility",
         Box = {Style = "Corner"}, Skeleton = {Enabled = true}, Health = {Side = "Right", Text = true},
